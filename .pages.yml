@@ -6,7 +6,9 @@
 # Bodies use the plain Markdown code editor, not rich text: posts use the `video` shortcode, code blocks and
 # occasional raw <video>/<figure>, which the rich-text editor would strip on save.
 # Front matter keys not listed are kept on save (settings.content.merge). Pages CMS rewrites YAML front matter in
-# its own style on save (quotes dropped, comments removed); the values are unchanged.
+# its own style on save (quotes dropped, comments removed); the values are unchanged. Dates are date-only
+# (2026-11-28): a full timestamp can't be read by the date field and would be blanked on save, so the
+# archetypes write date-only too.
 # Rules for posts are in README.md: only list boards that have been tested; clips small (720p, a few MB, < 30 s).
 
 media:
@@ -25,7 +27,7 @@ content:
     view: { primary: title, fields: [title, date, draft], sort: date, order: desc }
     fields:
       - { name: title, type: string, label: Title, required: true }
-      - { name: date, type: date, label: Date, format: "yyyy-MM-dd" }
+      - { name: date, type: date, label: Date, options: { format: "yyyy-MM-dd" } }
       - { name: draft, type: boolean, label: Draft (not published), default: true }
       - { name: description, type: text, label: Description, description: "One sentence for lists, feeds and link previews; the first paragraph is used if empty." }
       - { name: boards, type: string, label: Boards, list: true, description: "e.g. esp32-c3, pico. Only boards that have been tested." }
@@ -43,7 +45,7 @@ content:
     view: { primary: title, fields: [title, date, draft], sort: date, order: desc }
     fields:
       - { name: title, type: string, label: Title, required: true }
-      - { name: date, type: date, label: Date, format: "yyyy-MM-dd" }
+      - { name: date, type: date, label: Date, options: { format: "yyyy-MM-dd" } }
       - { name: draft, type: boolean, label: Draft (not published), default: true }
       - { name: description, type: text, label: Description, description: "One sentence for lists, feeds and link previews; the first paragraph is used if empty." }
       - { name: boards, type: string, label: Boards, list: true, description: "e.g. esp32-c3, pico. Only boards that have been tested." }
@@ -61,7 +63,7 @@ content:
     view: { primary: title, fields: [title, date, draft], sort: date, order: desc }
     fields:
       - { name: title, type: string, label: Title, required: true }
-      - { name: date, type: date, label: Date, format: "yyyy-MM-dd" }
+      - { name: date, type: date, label: Date, options: { format: "yyyy-MM-dd" } }
       - { name: draft, type: boolean, label: Draft (not published), default: true }
       - { name: description, type: text, label: Description, description: "One sentence for lists, feeds and link previews; the first paragraph is used if empty." }
       - { name: boards, type: string, label: Boards, list: true, description: "e.g. esp32-c3, pico. Only boards that have been tested." }
