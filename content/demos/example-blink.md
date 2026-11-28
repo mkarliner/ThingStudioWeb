@@ -10,7 +10,7 @@ tags:
 ---
 {{< video src="/blink-demo" poster="/blink-demo-poster.jpg" loop="true" caption="The landing page's hero clip, played through the `video` shortcode." >}}
 
-This draft exists to check the layout: a repeating clip, the board and tag chips, and the prev/next links.
+This draft exists to check the layout: a looping clip, the board and tag chips, and the prev/next links.
 Delete it once there's a real demo.
 
 ```python
