@@ -1,0 +1,106 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/) for thingstudio.net.
+# Every save is a commit; on `main` that publishes the site (.github/workflows/pages.yml).
+#
+# Covers the three post sections and their intro text. The landing page (static/index.html) is hand-written HTML
+# whose copy is drafted in ThingStudioMarketing first, so it isn't editable here.
+# Bodies use the plain Markdown code editor, not rich text: posts use the `video` shortcode, code blocks and
+# occasional raw <video>/<figure>, which the rich-text editor would strip on save.
+# Front matter keys not listed are kept on save (settings.content.merge). Pages CMS rewrites YAML front matter in
+# its own style on save (quotes dropped, comments removed); the values are unchanged.
+# Rules for posts are in README.md: only list boards that have been tested; clips small (720p, a few MB, < 30 s).
+
+media:
+  input: static/media
+  output: /media
+  categories: [image, video]
+
+content:
+  - name: announcements
+    label: News
+    type: collection
+    path: content/announcements
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude: [_index.md]
+    view: { primary: title, fields: [title, date, draft], sort: date, order: desc }
+    fields:
+      - { name: title, type: string, label: Title, required: true }
+      - { name: date, type: date, label: Date, format: "yyyy-MM-dd" }
+      - { name: draft, type: boolean, label: Draft (not published), default: true }
+      - { name: description, type: text, label: Description, description: "One sentence for lists, feeds and link previews; the first paragraph is used if empty." }
+      - { name: boards, type: string, label: Boards, list: true, description: "e.g. esp32-c3, pico. Only boards that have been tested." }
+      - { name: tags, type: string, label: Tags, list: true }
+      - { name: image, type: string, label: Link-preview image, description: "Optional 1200x630 image, e.g. /media/this-post-og.png; the site's og.png if empty." }
+      - { name: body, type: code, label: Post (Markdown), options: { format: markdown } }
+
+  - name: logs
+    label: Logs
+    type: collection
+    path: content/logs
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude: [_index.md]
+    view: { primary: title, fields: [title, date, draft], sort: date, order: desc }
+    fields:
+      - { name: title, type: string, label: Title, required: true }
+      - { name: date, type: date, label: Date, format: "yyyy-MM-dd" }
+      - { name: draft, type: boolean, label: Draft (not published), default: true }
+      - { name: description, type: text, label: Description, description: "One sentence for lists, feeds and link previews; the first paragraph is used if empty." }
+      - { name: boards, type: string, label: Boards, list: true, description: "e.g. esp32-c3, pico. Only boards that have been tested." }
+      - { name: tags, type: string, label: Tags, list: true }
+      - { name: image, type: string, label: Link-preview image, description: "Optional 1200x630 image, e.g. /media/this-post-og.png; the site's og.png if empty." }
+      - { name: body, type: code, label: Post (Markdown), options: { format: markdown } }
+
+  - name: demos
+    label: Demos
+    type: collection
+    path: content/demos
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude: [_index.md]
+    view: { primary: title, fields: [title, date, draft], sort: date, order: desc }
+    fields:
+      - { name: title, type: string, label: Title, required: true }
+      - { name: date, type: date, label: Date, format: "yyyy-MM-dd" }
+      - { name: draft, type: boolean, label: Draft (not published), default: true }
+      - { name: description, type: text, label: Description, description: "One sentence for lists, feeds and link previews; the first paragraph is used if empty." }
+      - { name: boards, type: string, label: Boards, list: true, description: "e.g. esp32-c3, pico. Only boards that have been tested." }
+      - { name: tags, type: string, label: Tags, list: true }
+      - { name: image, type: string, label: Link-preview image, description: "Optional 1200x630 image, e.g. /media/this-post-og.png; the site's og.png if empty." }
+      - { name: body, type: code, label: Post (Markdown), options: { format: markdown } }
+
+  - name: section-news
+    label: "Section intro: News"
+    type: file
+    path: content/announcements/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, type: string, label: Section title, required: true }
+      - { name: description, type: text, label: Intro line }
+  - name: section-logs
+    label: "Section intro: Logs"
+    type: file
+    path: content/logs/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, type: string, label: Section title, required: true }
+      - { name: description, type: text, label: Intro line }
+  - name: section-demos
+    label: "Section intro: Demos"
+    type: file
+    path: content/demos/_index.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, type: string, label: Section title, required: true }
+      - { name: description, type: text, label: Intro line }
+
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+    templates:
+      update: "Edit {path} (Pages CMS)"
+      create: "Add {path} (Pages CMS)"
+      delete: "Remove {path} (Pages CMS)"
+      rename: "Rename {oldPath} to {newPath} (Pages CMS)"
