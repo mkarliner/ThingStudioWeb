@@ -6,10 +6,10 @@ https://thingstudio.net/. One static page, no build step: what's in this repo is
 - `index.html`: the page. Styles inline.
 - `fonts/`: the three typefaces (latin subsets, SIL OFL; licences beside them), served from here rather than
   Google Fonts so a visit makes no third-party request for type (2026-11-08).
-- `blink-demo.mp4`, `blink-demo.webm`: the hero video (21 s loop, no sound): the blink flow built in the demo
-  editor (v0.12.1), compiled, and its MicroPython shown. Masters and the GIF version are in ThingStudioMarketing
-  `assets/thingstudio-blink-demo.*`.
-- `blink-demo-poster.jpg`: the video's last frame, shown before it plays and when reduced motion is set.
+- `hero-blink.mp4`: the hero video (24 s loop, no sound), from the Pi Pico Blink walkthrough: the flow built
+  in ThingStudio Web v0.16.1 at 2x speed, then deployed in real time with the board view enlarged. The full
+  walkthrough is at web.thingstudio.net/videos/. Masters are in Mike's Pictures/ThingStudioVideos.
+- `hero-blink-poster.jpg`: a frame near the end, LED on; shown before it plays and when reduced motion is set.
 - `editor-flow.png`: the old hero screenshot (v0.8.0, a sensor flow), no longer used by the page.
 - `editor-tour.png`: the labelled editor tour, linked from the hero video's caption; copied from the product
   repo's `docs/user-guide/images/editor-parts.png`.
