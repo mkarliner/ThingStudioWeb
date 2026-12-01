@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ThingStudio: flow programming for microcontrollers</title>
-<meta name="description" content="Node-RED-style flow programming for ESP32, Raspberry Pi Pico, nRF52840 and STM32 boards. ThingStudio compiles your flow to MicroPython and the board runs it on its own. Open source, Apache 2.0.">
+<meta name="description" content="Visual flow programming for ESP32, Raspberry Pi Pico, nRF52840 and STM32 boards. ThingStudio compiles your flow to MicroPython and the board runs it on its own. In the style of Node-RED. Open source, Apache 2.0.">
 <link rel="canonical" href="https://thingstudio.net/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thingstudio.net/">
 <meta property="og:site_name" content="ThingStudio">
 <meta property="og:title" content="ThingStudio: flow programming for microcontrollers">
-<meta property="og:description" content="Node-RED-style flows for ESP32, Pico, nRF52840 and STM32 boards, compiled to MicroPython and run on the board itself. Open source.">
+<meta property="og:description" content="Visual flow programming for ESP32, Pico, nRF52840 and STM32 boards, compiled to MicroPython and run on the board itself. Open source.">
 <meta property="og:image" content="https://thingstudio.net/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -212,6 +212,10 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
   .split { grid-template-columns: minmax(0, 1fr); }
   .arrow::before { content: "↓"; }
 }
+.ladder { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.55rem; }
+ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.credits { font-size: 0.85rem; color: var(--muted); }
+.maker { font-size: 0.9rem; color: var(--muted); margin: 0 0 1.5rem; }
 </style>
 <script type="application/ld+json">
 {
@@ -254,7 +258,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
       <a href="https://docs.thingstudio.net/getting-started/">Get started</a>
       <a href="https://docs.thingstudio.net/">User guide</a>
       <a href="https://docs.thingstudio.net/supported-hardware/">Hardware</a>
-      <a href="https://github.com/mkarliner/ThingStudio/discussions">Discussions</a>
+      <a href="#get-involved">Get involved</a>
       <a href="https://github.com/mkarliner/ThingStudio">GitHub</a>
     </nav>
   </header>
@@ -262,12 +266,13 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
   <section class="hero">
     <div>
       <h1>Flow programming for microcontrollers</h1>
-      <p class="lede">Inspired by Node-RED, ThingStudio gives you a visual flow programming environment for microcontrollers running MicroPython.
+      <p class="lede">ThingStudio gives you a visual flow programming environment for microcontrollers running MicroPython.
       It runs on ESP32, RP2040 and RP2350 (Raspberry Pi Pico), nRF52840 and STM32.</p>
-      <p class="lede">Use it two ways, both with no cloud, no account and no cookies. <b>ThingStudio Web</b> runs
-        entirely in your browser, with nothing to install. <b>ThingStudio App</b> installs on your computer, works
-        offline, and adds WiFi, custom nodes and your own boards. <a href="#web-or-app">See what's the
-        difference</a>.</p>
+      <p class="lede">ThingStudio can be used either directly from here <a href="https://web.thingstudio.net/">in the
+        browser</a>, or as an app with a web interface. The browser version needs Chrome or Edge on a desktop,
+        and Web Serial can be fiddly with some boards. The App works in any modern browser and talks to the board
+        itself, over USB or WiFi. See <a href="#web-or-app">web vs app</a> for the full difference. Both versions
+        are cookie, tracking and telemetry free.</p>
       <div class="ctas">
         <a class="btn primary" href="https://web.thingstudio.net/" target="_blank" rel="noopener" data-goatcounter-click="open-web-hero">Run in your browser</a>
         <a class="btn secondary" href="https://docs.thingstudio.net/getting-started/" data-goatcounter-click="get-started-hero">Install ThingStudio App</a>
@@ -290,6 +295,33 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
         it yourself in your browser</a>, with nothing to install. Or <a href="blink-demo.mp4">watch it full size</a>, or
         see the <a href="editor-tour.png">labelled tour of the editor</a>.</figcaption>
     </figure>
+  </section>
+
+  <section class="letter" id="about">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Why I made ThingStudio</h2>
+    </div>
+    <div class="body">
+      <p>Hi, I'm Mike Karliner.</p>
+      <p>I've been a huge fan of flow programming since the early days of Node-RED.</p>
+      <p>Equally, I've been keen on MicroPython since it came out, and in fact I backed the original Kickstarter way
+        back in 2013.</p>
+      <p>So, I thought, why not combine the best of both worlds?</p>
+      <p>ThingStudio is my attempt to do just that. Obviously, it's not an exact copy: its native language is
+        MicroPython, for a start, and it's running on bare metal.</p>
+      <p>It is, and will stay, open source under a permissive licence.</p>
+      <p>It's a personal project. There's no company behind it and no funding.</p>
+      <p>I built it with a lot of AI assistance, and I've supervised it closely. If you object to AI-written code
+        on principle, it probably isn't for you, and fair enough.</p>
+      <p>It's early. It works on my bench, with my boards. The rough edges are the ones I can't see from here, so
+        reports from other people are the most useful thing it can get.</p>
+      <p class="sign">Mike</p>
+      <p class="credits">Built on <a href="https://micropython.org/">MicroPython</a>, Peter Hinch's
+        <a href="https://github.com/peterhinch/micropython-mqtt">mqtt_as</a> and
+        <a href="https://github.com/peterhinch/micropython-async">micropython-async</a>, and drivers from
+        <a href="https://github.com/micropython/micropython-lib">micropython-lib</a>.</p>
+    </div>
   </section>
 
   <section class="features" aria-label="What ThingStudio does">
@@ -345,8 +377,9 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
           electronics degree, but you should be comfortable wiring a breadboard and typing commands in a terminal.</p>
         <p>Coming from another tool? Read what's different for you:
           <a href="https://docs.thingstudio.net/coming-from/node-red/">Node-RED</a>,
-          <a href="https://docs.thingstudio.net/coming-from/micropython/">MicroPython</a>, or
-          <a href="https://docs.thingstudio.net/coming-from/arduino/">Arduino and C</a>.</p>
+          <a href="https://docs.thingstudio.net/coming-from/micropython/">MicroPython</a>,
+          <a href="https://docs.thingstudio.net/coming-from/arduino/">Arduino and C</a>, or
+          <a href="https://docs.thingstudio.net/coming-from/home-assistant/">Home Assistant</a>.</p>
       </div>
       <div class="panel fit">
         <div>
@@ -355,6 +388,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
             <li>You use Node-RED and want flows on the board itself</li>
             <li>You write MicroPython and want events without hand-written <code>asyncio</code></li>
             <li>You write Arduino or C and your main loop keeps growing</li>
+            <li>You run Home Assistant and want your own boards in it, with logic that isn't already built in</li>
           </ul>
         </div>
         <div>
@@ -396,6 +430,30 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
       </div>
     </div>
 
+    <div class="row" id="home-assistant">
+      <div class="text">
+        <span class="tag" style="--c: var(--n-network)">Home Assistant</span>
+        <h2>Your board as a Home Assistant device</h2>
+        <p>Add an <b>ha device</b> node, and a node for each sensor, switch or control. Deploy the flow, and the board
+          appears in Home Assistant over MQTT. There's no YAML and no firmware to build.</p>
+        <p>The flow runs on the board, so it keeps going if Home Assistant is down. Values are sent once the board
+          reaches the broker again. When a device needs logic of its own, it's a function node away.</p>
+        <p>The <a href="https://docs.thingstudio.net/home-assistant/">Home Assistant guide</a> covers setting up the
+          broker, a starter flow and the limits.</p>
+      </div>
+      <div class="panel chains">
+        <div class="chain"><span class="chip" style="--c: var(--n-network)">ha device</span></div>
+        <div class="chain"><span class="chip" style="--c: var(--n-hardware)">bme280</span><span class="to">→</span>
+          <span class="chip" style="--c: var(--n-network)">ha sensor</span></div>
+        <div class="chain"><span class="chip" style="--c: var(--n-network)">ha switch</span><span class="to">→</span>
+          <span class="chip" style="--c: var(--n-hardware)">gpio out</span></div>
+        <div class="chain"><span class="chip" style="--c: var(--n-hardware)">ebutton</span><span class="to">→</span>
+          <span class="chip" style="--c: var(--n-network)">ha binary sensor</span></div>
+        <p class="claim">One device, three entities: a temperature reading, a switch for a relay or LED, and a
+          button.</p>
+      </div>
+    </div>
+
     <div class="row">
       <div class="text">
         <span class="tag" style="--c: var(--wire)">Architecture</span>
@@ -423,16 +481,18 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
     <div class="row">
       <div class="text">
         <span class="tag" style="--c: var(--n-hardware)">Hardware</span>
-        <h2>It knows your board</h2>
-        <p>A board's definition file lists its pins, its LED, which pins are reserved and why, and which pins each
-          SPI and I2C bus can use. <b>Pins…</b> in the editor shows it as a pin cheat sheet, and for boards like the Pico lays
+        <h2>Cheat sheets for boards</h2>
+        <p>Boards can have definition files that list what pins are exposed and what they are connected to, ie:
+          onboard leds or sensors. They also mark which pins are reserved and why, and which pins each SPI and
+          I2C bus can use. <b>Pins…</b> in the editor shows it as a pin cheat sheet, and for boards like the Pico lays
           out the header the way the board looks.</p>
         <p>ThingStudio comes with definitions for a handful of boards. For
           anything else, add your own: a short JSON file. Point an AI at the web site for a given board and it can usually
           generate one in a few seconds. Check the result against the datasheet! :-)</p>
-        <p>Every pin in a flow is checked against the board it's for. Each pin and bus is set up once and shared.
-          <strong>If a pin doesn't exist, would crash the board, or two nodes would set it up differently, the compile
-          stops and says why</strong>, before anything reaches the board.</p>
+        <p>Also, the flow compiler checks against pins that should not be used. Every pin in a flow is checked against
+          the board it's for. <strong>If a pin doesn't exist, is reserved, or two nodes would set it up differently,
+          the compiler stops and says why</strong>, before anything reaches the board. A pin that's best avoided, such
+          as a strapping pin, gets a warning.</p>
       </div>
       <div class="panel">
         <div class="events">
@@ -479,11 +539,8 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
       <div class="text">
         <span class="tag" style="--c: var(--n-network)">Chips</span>
         <h2>Microcontrollers it runs on</h2>
-        <p>What matters is the processor. If your board has one of these chips and runs MicroPython, pick the chip
-          from the Board menu and start.</p>
-        <p>Boards with a definition also get a pin cheat sheet: their own pins named, such as the LED, and the
-          reserved pins marked. <a href="https://docs.thingstudio.net/supported-hardware/">Supported hardware</a>
-          lists them, with the sensors and displays that have built-in nodes.</p>
+        <p>ThingStudio should run on all boards that run MicroPython (once you've installed the runtime), but I can't
+          test everything. Here's a list of processors actually tested so far.</p>
         <p>Support for the chips comes from MicroPython. It runs on all of these, and it's tested far more widely
           than I could manage. On each board shown, I've checked ThingStudio's layer on top: pins, SPI and I2C buses,
           deploying a flow, and the nodes. That's one person's testing so far: reports from other boards are welcome.</p>
@@ -507,40 +564,42 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
     </div>
   </section>
 
-  <section class="letter" id="welcome">
+  <section class="letter" id="get-involved">
     <div>
-      <p class="eyebrow">Welcome</p>
-      <h2>Why I made ThingStudio</h2>
+      <h2>Get involved</h2>
     </div>
     <div class="body">
-      <p>Hi, I'm Mike Karliner.</p>
-      <p>I've been a huge fan of flow programming since the early days of Node-RED.</p>
-      <p>Equally, I've been keen on MicroPython since it came out, and in fact I backed the original Kickstarter way
-        back in 2013.</p>
-      <p>So, I thought, why not combine the best of both worlds?</p>
-      <p>ThingStudio is my attempt to do just that. Obviously, it's not an exact copy: its native language is
-        MicroPython, for a start, and it's running on bare metal.</p>
-      <p>It is, and will stay, open source under a permissive licence.</p>
-      <p class="sign">Mike</p>
-
-      <div class="callout" id="testers">
-        <h3>Tried it?</h3>
-        <p>Post one line in the <a href="https://github.com/mkarliner/ThingStudio/discussions/20">"First
-          impressions" thread</a>: your board, and how far you got. Or email
-          <a href="mailto:info@thingstudio.net">info@thingstudio.net</a>.</p>
+      <div class="callout" id="no-telemetry" style="--c: var(--accent)">
+        <h3>I can't see how it went for you</h3>
+        <p>ThingStudio has no tracking and no telemetry. Neither Web nor the App reports what you do, so I can't
+          see what you tried, or where it went wrong. If something broke, confused you, or just worked, please say
+          so in <a href="https://github.com/mkarliner/ThingStudio/discussions">Discussions</a> or open an <a href="https://github.com/mkarliner/ThingStudio/issues">issue on GitHub</a>.
+          Thanks.</p>
       </div>
-
-      <div class="callout" id="updates">
-        <h3>Get updates</h3>
-        <p>New boards and nodes, now and then.</p>
-        <!-- The EmailOctopus form loads only when asked for, so a visit makes no third-party request (2026-11-08). -->
-        <div id="signup-slot">
-          <button type="button" class="btn secondary" id="signup-load">Sign up for updates</button>
-          <noscript><p>The signup form needs JavaScript. Or email <a href="mailto:info@thingstudio.net">info@thingstudio.net</a>
-            and I'll add you.</p></noscript>
-        </div>
-        <p class="small">Your email address is held by <a href="https://emailoctopus.com/">EmailOctopus</a>. Their form,
-          and a font from Google, load only when you press the button. Every email has an unsubscribe link.</p>
+      <p>At the moment ThingStudio has just one maintainer, so every report, fix and board definition helps a lot.</p>
+      <ul class="ladder">
+        <li><b>Tried it?</b> Post one line in <a href="https://github.com/mkarliner/ThingStudio/discussions/20">First impressions</a>: your board,
+          your computer, and how far you got.</li>
+        <li><b>Report a board.</b> If it ran, or didn't, on a board not in the table above, say so in
+          <a href="https://github.com/mkarliner/ThingStudio/discussions">Discussions</a>.</li>
+        <li><b>Report a bug or a docs mistake.</b> Open an <a href="https://github.com/mkarliner/ThingStudio/issues">issue on GitHub</a>.</li>
+        <li><b>Add a board.</b> A board definition is a short JSON file: its pins, its LED, its buses. Attach yours
+          to an issue.</li>
+        <li><b>Write a node.</b> Wrap a MicroPython driver as a
+          <a href="https://docs.thingstudio.net/custom-nodes/">custom node</a>, and share it in
+          <a href="https://github.com/mkarliner/ThingStudio/discussions">Discussions</a>.</li>
+      </ul>
+      <p><a href="https://github.com/mkarliner/ThingStudio/blob/main/CONTRIBUTING.md">How to contribute</a> covers building from source and the tests.
+        Expect a first reply within a couple of days.</p>
+      <p>Show what you've built in <a href="https://github.com/mkarliner/ThingStudio/discussions/34">What are you building?</a> Found a security
+        problem? See <a href="https://github.com/mkarliner/ThingStudio/blob/main/SECURITY.md">SECURITY.md</a>, and please don't post it in public.</p>
+      <div class="callout" id="follow" style="--c: var(--n-network)">
+        <h3>Follow along</h3>
+        <ul class="plain">
+          <li><a href="https://github.com/mkarliner/ThingStudio/releases">Releases</a>, with an <a href="https://github.com/mkarliner/ThingStudio/releases.atom">Atom feed</a></li>
+          <li>Blog: <a href="https://blog.karliner.net/">blog.karliner.net</a></li>
+          <li>Fediverse: <span class="mono">@mike@gts.minus1.com</span></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -557,31 +616,34 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
 
   <footer>
     <div>
-      <h3>ThingStudio</h3>
+      <h3>Project</h3>
       <ul>
         <li><a href="https://docs.thingstudio.net/getting-started/">Getting started</a></li>
         <li><a href="https://docs.thingstudio.net/">User guide</a></li>
         <li><a href="https://docs.thingstudio.net/supported-hardware/">Supported hardware</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Source</h3>
-      <ul>
-        <li><a href="https://github.com/mkarliner/ThingStudio">GitHub</a></li>
-        <li><a href="https://github.com/mkarliner/ThingStudio/discussions">Discussions</a></li>
-        <li><a href="https://github.com/mkarliner/ThingStudio/issues">Issues</a></li>
         <li><a href="https://github.com/mkarliner/ThingStudio/releases">Releases</a></li>
       </ul>
     </div>
     <div>
-      <h3>Mike Karliner</h3>
+      <h3>Community</h3>
       <ul>
-        <li><a href="mailto:info@thingstudio.net">info@thingstudio.net</a></li>
-        <li><a href="https://blog.karliner.net/">blog.karliner.net</a></li>
+        <li><a href="https://github.com/mkarliner/ThingStudio/discussions">Discussions</a></li>
+        <li><a href="#get-involved">Get involved</a></li>
+        <li><a href="https://blog.karliner.net/">Blog</a></li>
         <li>Fediverse: <span class="mono">@mike@gts.minus1.com</span></li>
       </ul>
     </div>
+    <div>
+      <h3>Development</h3>
+      <ul>
+        <li><a href="https://github.com/mkarliner/ThingStudio">GitHub</a></li>
+        <li><a href="https://github.com/mkarliner/ThingStudio/issues">Issues</a></li>
+        <li><a href="https://github.com/mkarliner/ThingStudio/blob/main/CONTRIBUTING.md">Contributing</a></li>
+        <li><a href="https://github.com/mkarliner/ThingStudio/blob/main/SECURITY.md">Security</a></li>
+      </ul>
+    </div>
   </footer>
+  <p class="maker">ThingStudio is made by Mike Karliner. <a href="mailto:info@thingstudio.net">info@thingstudio.net</a></p>
   <div class="badges">
     <a href="https://hatchlit.com/p/thingstudio" rel="noopener"><img src="hatchlit-badge.svg" alt="ThingStudio on Hatchlit" width="128" height="40"></a>
   </div>
@@ -589,8 +651,7 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
     <a href="https://www.goatcounter.com/">GoatCounter</a>, run on my own server: pages viewed, the site you came from,
     browser, screen size and country. No cookies, and no user tracking. Clicks on the "Run in your browser" buttons
     are counted too. ThingStudio Web has no counting
-    script: its server keeps a three-day access log, used to run the server and count visits. If you sign up for updates, your email address is kept by EmailOctopus and used for nothing
-    else.</p>
+    script: its server keeps a three-day access log, used to run the server and count visits.</p>
 </div>
 
 <script>
@@ -602,15 +663,6 @@ footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem
   }
 })();
 
-// Load the EmailOctopus signup form on request only (see #updates).
-document.getElementById("signup-load").addEventListener("click", function () {
-  var slot = document.getElementById("signup-slot");
-  var f = document.createElement("script");
-  f.async = true;
-  f.src = "https://eocampaign1.com/form/e215faec-dad4-11f1-8dfa-5b49a500fd76.js";
-  f.setAttribute("data-form", "e215faec-dad4-11f1-8dfa-5b49a500fd76");
-  slot.replaceChildren(f);
-});
 </script>
 <script data-goatcounter="https://ts-stats.minus1.com/count" async src="https://ts-stats.minus1.com/count.js"></script>
 </body>
