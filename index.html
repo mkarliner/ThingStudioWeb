@@ -192,6 +192,9 @@ td.chip-cell { font-family: var(--mono); font-size: 0.85rem; color: var(--muted)
   border-bottom: 1px solid var(--line); }
 .cta-end h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .cta-end p { color: var(--muted); max-width: 36rem; }
+.walkthrough { margin: 0.5rem 0; width: 100%; max-width: 46rem; }
+.walkthrough video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.walkthrough figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
 
 /* Footer */
 .badges { display: flex; justify-content: center; padding-block: 0 2rem; }
@@ -292,8 +295,8 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem;
       <figcaption>Blinking the LED on a Raspberry Pi Pico. The build is shown at 2× speed; the deploy is real time.
         <a href="https://web.thingstudio.net/" target="_blank" rel="noopener" data-goatcounter-click="open-web-caption">Try
         it yourself in your browser</a>, with nothing to install. Or
-        <a href="https://web.thingstudio.net/videos/pi-pico-blink-web.mp4" data-goatcounter-click="watch-walkthrough">watch
-        the whole walkthrough</a> (4½ minutes), or see the <a href="editor-tour.png">labelled tour of the editor</a>.</figcaption>
+        <a href="#get-started" data-goatcounter-click="watch-walkthrough">watch
+        the whole walkthrough</a> (5 minutes), or see the <a href="editor-tour.png">labelled tour of the editor</a>.</figcaption>
     </figure>
   </section>
 
@@ -604,10 +607,19 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem;
     </div>
   </section>
 
-  <section class="cta-end">
+  <section class="cta-end" id="get-started">
     <h2>Blank board to blinking LED</h2>
     <p>Plug in a board and open the editor. <a href="https://web.thingstudio.net/setup">Set up a board</a> writes MicroPython onto it, then you deploy your first
       flow.</p>
+    <figure class="walkthrough">
+      <video width="1494" height="1194" controls preload="none" playsinline
+        poster="https://web.thingstudio.net/videos/pi-pico-blink-poster-v2.jpg"
+        aria-label="Narrated walkthrough: setting up a Raspberry Pi Pico in ThingStudio Web, building a timer, function and gpio out flow, then deploying it so the LED blinks.">
+        <source src="https://web.thingstudio.net/videos/pi-pico-blink-web-v2.mp4" type="video/mp4">
+      </video>
+      <figcaption>The whole thing on a Raspberry Pi Pico, narrated and at real speed (4:50). Also
+        <a href="https://www.youtube.com/watch?v=ZY3Z2xJrSMo" data-goatcounter-click="youtube-walkthrough">on YouTube</a>.</figcaption>
+    </figure>
     <div class="ctas">
       <a class="btn primary" href="https://web.thingstudio.net/" target="_blank" rel="noopener" data-goatcounter-click="open-web-end">Run in your browser</a>
       <a class="btn secondary" href="https://docs.thingstudio.net/getting-started/" data-goatcounter-click="get-started-end">Install ThingStudio App</a>
@@ -630,6 +642,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem;
         <li><a href="https://github.com/mkarliner/ThingStudio/discussions">Discussions</a></li>
         <li><a href="#get-involved">Get involved</a></li>
         <li><a href="https://blog.karliner.net/">Blog</a></li>
+        <li><a href="https://www.youtube.com/playlist?list=PLKun46uSir_w">Videos on YouTube</a></li>
         <li>Fediverse: <span class="mono">@mike@gts.minus1.com</span></li>
       </ul>
     </div>
