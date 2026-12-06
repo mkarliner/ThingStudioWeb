@@ -108,6 +108,15 @@ nav.links a:hover { color: var(--fg); }
   border: 1.5px solid var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-fg); }
 .btn.secondary { color: var(--accent); }
+.watch { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem; font-weight: 700; color: var(--fg);
+  text-decoration: none; }
+.watch .play { width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--fg); position: relative; flex: none; }
+.watch .play::after { content: ""; position: absolute; left: 0.8rem; top: 0.6rem; border-style: solid;
+  border-width: 0.45rem 0 0.45rem 0.72rem; border-color: transparent transparent transparent var(--bg); }
+.watch .dur { font-weight: 400; color: var(--muted); }
+.watch:hover { color: var(--accent); }
+.watch:hover .play { background: var(--accent); }
+.watch + .ctas { margin-top: 1.25rem; }
 .facts { margin-top: 1.5rem; font: 0.85rem/1.5 var(--mono); color: var(--muted); }
 
 /* Screenshot */
@@ -276,6 +285,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem;
         and Web Serial can be fiddly with some boards. The App works in any modern browser and talks to the board
         itself, over USB or WiFi. See <a href="#web-or-app">web vs app</a> for the full difference. Both versions
         are cookie, tracking and telemetry free.</p>
+      <a class="watch" id="watch-walkthrough" href="#get-started" data-goatcounter-click="watch-hero"><span class="play" aria-hidden="true"></span>Watch the quickstart video <span class="dur">5 min</span></a>
       <div class="ctas">
         <a class="btn primary" href="https://web.thingstudio.net/" target="_blank" rel="noopener" data-goatcounter-click="open-web-hero">Run in your browser</a>
         <a class="btn secondary" href="https://docs.thingstudio.net/getting-started/" data-goatcounter-click="get-started-hero">Install ThingStudio App</a>
@@ -612,7 +622,7 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem;
     <p>Plug in a board and open the editor. <a href="https://web.thingstudio.net/setup">Set up a board</a> writes MicroPython onto it, then you deploy your first
       flow.</p>
     <figure class="walkthrough">
-      <video width="1494" height="1194" controls preload="none" playsinline
+      <video id="walkthrough" width="1494" height="1194" controls preload="none" playsinline
         poster="https://web.thingstudio.net/videos/pi-pico-blink-poster-v2.jpg"
         aria-label="Narrated walkthrough: setting up a Raspberry Pi Pico in ThingStudio Web, building a timer, function and gpio out flow, then deploying it so the LED blinks.">
         <source src="https://web.thingstudio.net/videos/pi-pico-blink-web-v2.mp4" type="video/mp4">
@@ -674,6 +684,21 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem;
   if (v && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     v.removeAttribute("autoplay"); v.pause(); v.controls = true;
   }
+})();
+
+// Watch the walkthrough: scroll to the player and start it. The click is the user's go-ahead for sound.
+(function () {
+  var link = document.getElementById("watch-walkthrough");
+  var w = document.getElementById("walkthrough");
+  if (!link || !w) return;
+  link.addEventListener("click", function (e) {
+    e.preventDefault();
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    w.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+    history.replaceState(null, "", "#get-started");
+    var p = w.play();
+    if (p && p.catch) p.catch(function () {});
+  });
 })();
 
 </script>
